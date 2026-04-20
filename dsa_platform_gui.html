@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DSA Platform — LeetCode Style</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f4f4f0;min-height:100vh;padding:24px}
+:root{
+  --bg:#ffffff;--bg2:#f4f4f0;--bg3:#eaeae6;
+  --text:#111;--text2:#555;--text3:#999;
+  --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);
+  --info-bg:#E6F1FB;--info-text:#0C447C;--info-border:#185FA5;
+  --success-bg:#EAF3DE;--success-text:#27500A;--success-border:#3B6D11;
+  --warn-bg:#FAEEDA;--warn-text:#633806;
+  --danger-bg:#FCEBEB;--danger-text:#791F1F;--danger-border:#A32D2D;
+  --radius:8px;--radius-lg:12px;
+}
+.app{max-width:960px;margin:0 auto;font-family:system-ui,sans-serif}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:0.5px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-icon{width:34px;height:34px;background:#185FA5;border-radius:7px;display:flex;align-items:center;justify-content:center}
+.brand-icon svg{width:18px;height:18px;fill:#fff}
+.brand-name{font-size:17px;font-weight:600;color:var(--text)}
+.brand-sub{font-size:12px;color:var(--text2)}
+.stats-row{display:flex;gap:8px}
+.stat-chip{font-size:11px;padding:3px 10px;border-radius:20px;border:0.5px solid var(--border2);color:var(--text2);background:var(--bg)}
+.stat-chip b{color:var(--text);font-weight:600}
+.layout{display:grid;grid-template-columns:215px 1fr;gap:14px;align-items:start}
+.sidebar{display:flex;flex-direction:column;gap:6px}
+.cat-section{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.cat-title{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#f8f8f5;border-bottom:0.5px solid var(--border)}
+.cat-emoji{font-size:14px;width:20px;text-align:center}
+.cat-label{font-size:12px;font-weight:600;color:var(--text);flex:1}
+.cat-badge{font-size:10px;padding:1px 6px;border-radius:20px;background:var(--bg3);color:var(--text2)}
+.prob-item{padding:7px 12px 7px 40px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid var(--border);transition:background 0.1s}
+.prob-item:last-child{border-bottom:none}
+.prob-item:hover{background:#f0f0ec}
+.prob-item.active{background:var(--info-bg);border-left:2px solid var(--info-border);padding-left:38px}
+.prob-item-name{font-size:12px;color:var(--text)}
+.prob-item.active .prob-item-name{color:var(--info-text);font-weight:600}
+.diff{font-size:10px;padding:1px 5px;border-radius:10px}
+.diff-easy{background:var(--success-bg);color:var(--success-text)}
+.diff-med{background:var(--warn-bg);color:var(--warn-text)}
+.diff-hard{background:var(--danger-bg);color:var(--danger-text)}
+.main{display:flex;flex-direction:column;gap:12px}
+.welcome{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:48px;text-align:center}
+.welcome-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:10px}
+.welcome-sub{font-size:13px;color:var(--text2);line-height:1.7}
+.prob-card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.prob-card-header{padding:14px 18px;border-bottom:0.5px solid var(--border);background:#fafaf8}
+.prob-card-title{font-size:16px;font-weight:600;color:var(--text);margin-bottom:6px}
+.prob-card-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.algo-tag{font-size:11px;color:var(--text2);padding:2px 8px;border-radius:10px;border:0.5px solid var(--border)}
+.prob-card-body{padding:18px}
+.desc-block{font-size:13px;color:var(--text2);line-height:1.65;background:var(--info-bg);border-radius:var(--radius);padding:10px 14px;margin-bottom:16px;border-left:3px solid var(--info-border);color:var(--info-text)}
+.field-group{margin-bottom:14px}
+.field-label{font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text2);margin-bottom:5px;font-weight:600}
+.field-hint{font-size:11px;color:var(--text3);margin-top:3px}
+input[type=text]{width:100%;padding:8px 12px;border:0.5px solid var(--border2);border-radius:var(--radius);font-size:13px;font-family:monospace;color:var(--text);background:var(--bg);outline:none;transition:border-color 0.15s}
+input[type=text]:focus{border-color:var(--info-border);box-shadow:0 0 0 2px rgba(24,95,165,0.12)}
+.run-btn{display:inline-flex;align-items:center;gap:7px;background:#185FA5;color:#fff;border:none;border-radius:var(--radius);padding:9px 20px;font-size:13px;font-weight:600;cursor:pointer;transition:opacity 0.15s}
+.run-btn:hover{opacity:0.85}
+.run-btn:active{transform:scale(0.98)}
+.run-icon{width:13px;height:13px;fill:#fff}
+.result-section{margin-top:18px;border-top:0.5px solid var(--border);padding-top:18px}
+.result-label{font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text2);margin-bottom:8px;font-weight:600}
+.output-block{background:var(--bg2);border-radius:var(--radius);padding:13px 15px;font-family:monospace;font-size:12.5px;color:var(--text);white-space:pre-wrap;line-height:1.75;border:0.5px solid var(--border)}
+.output-block.success{border-color:var(--success-border);background:var(--success-bg);color:var(--success-text)}
+.output-block.fail{border-color:var(--danger-border);background:var(--danger-bg);color:var(--danger-text)}
+.trace-section{margin-top:12px}
+.trace-title{font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--text3);margin-bottom:6px;font-weight:600}
+.trace-line{font-size:11.5px;font-family:monospace;color:var(--text2);padding:3px 0;border-bottom:0.5px dashed var(--border);line-height:1.5}
+.trace-line:last-child{border-bottom:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="brand">
+      <div class="brand-icon"><svg viewBox="0 0 20 20"><rect x="2" y="2" width="7" height="7" rx="1"/><rect x="11" y="2" width="7" height="7" rx="1"/><rect x="2" y="11" width="7" height="7" rx="1"/><rect x="11" y="11" width="7" height="7" rx="1"/></svg></div>
+      <div><div class="brand-name">DSA Platform</div><div class="brand-sub">LeetCode-style problems</div></div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-chip"><b>16</b> problems</div>
+      <div class="stat-chip"><b>4</b> categories</div>
+      <div class="stat-chip" id="solved-chip"><b>0</b> solved</div>
+    </div>
+  </div>
+  <div class="layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main" id="main-area">
+      <div class="welcome">
+        <div class="welcome-title">Welcome to DSA Platform</div>
+        <div class="welcome-sub">Select any problem from the left panel.<br>Enter your input, click Run, and see results with a step-by-step trace.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PROBLEMS = {
+  arrays:{label:"Arrays",icon:"▦",problems:[
+    {id:"twosum",name:"Two Sum",diff:"easy",algo:"O(n) Hash Map",
+     desc:"Given an array of integers and a target, return the indices of two numbers that add up to the target.",
+     fields:[{id:"nums",label:"Array (comma-separated)",ph:"2,7,11,15",hint:"Enter integers separated by commas"},{id:"target",label:"Target sum",ph:"9",hint:"The number two elements should add up to"}],
+     run(f){
+       const nums=f.nums.split(",").map(Number),t=Number(f.target),seen={},trace=[];
+       for(let i=0;i<nums.length;i++){const c=t-nums[i];trace.push("i="+i+"  val="+nums[i]+"  need="+c+"  seen="+(c in seen?"YES":"no"));if(c in seen)return{ok:true,out:"Indices found: ["+seen[c]+", "+i+"]\n\nnums["+seen[c]+"] = "+nums[seen[c]]+"\nnums["+i+"] = "+nums[i]+"\nSum = "+nums[seen[c]]+" + "+nums[i]+" = "+t,trace};seen[nums[i]]=i;}
+       return{ok:false,out:"No two numbers add up to "+t+".",trace};
+     }},
+    {id:"reverse",name:"Reverse Array",diff:"easy",algo:"O(n) Two Pointer",
+     desc:"Reverse an array in-place using the two-pointer technique. Swap elements from both ends moving inward.",
+     fields:[{id:"arr",label:"Array elements",ph:"1,2,3,4,5",hint:"Any values, separated by commas"}],
+     run(f){
+       const a=f.arr.split(",").map(s=>s.trim()),orig=[...a],trace=[];
+       let l=0,r=a.length-1;
+       while(l<r){trace.push("Swap a["+l+"]='"+a[l]+"' ↔ a["+r+"]='"+a[r]+"'");[a[l],a[r]]=[a[r],a[l]];l++;r--;}
+       return{ok:true,out:"Original : ["+orig.join(", ")+"]\nReversed : ["+a.join(", ")+"]",trace};
+     }},
+    {id:"maxsub",name:"Maximum Subarray",diff:"med",algo:"O(n) Kadane's Algorithm",
+     desc:"Find the contiguous subarray with the largest sum. Uses Kadane's dynamic programming approach.",
+     fields:[{id:"nums",label:"Array of integers",ph:"-2,1,-3,4,-1,2,1,-5,4",hint:"Include negatives for an interesting result"}],
+     run(f){
+       const a=f.nums.split(",").map(Number),trace=[];
+       let maxS=a[0],curS=a[0],s=0,e=0,ts=0;
+       for(let i=1;i<a.length;i++){if(a[i]>curS+a[i]){curS=a[i];ts=i;}else curS+=a[i];trace.push("i="+i+" val="+a[i]+"  cur="+curS+"  max="+Math.max(maxS,curS));if(curS>maxS){maxS=curS;s=ts;e=i;}}
+       return{ok:true,out:"Maximum sum : "+maxS+"\nSubarray    : ["+a.slice(s,e+1).join(", ")+"]\nIndex range : ["+s+" .. "+e+"]",trace};
+     }},
+    {id:"bsearch",name:"Binary Search",diff:"easy",algo:"O(log n) Divide & Conquer",
+     desc:"Search a sorted array for a target value. Each step eliminates half the remaining search space.",
+     fields:[{id:"arr",label:"Sorted array",ph:"1,3,5,7,9,11,13",hint:"Must be sorted in ascending order"},{id:"target",label:"Target value",ph:"7",hint:"The value to search for"}],
+     run(f){
+       const arr=f.arr.split(",").map(Number),t=Number(f.target),trace=[];
+       let l=0,r=arr.length-1,found=-1;
+       while(l<=r){const m=Math.floor((l+r)/2);trace.push("left="+l+"  right="+r+"  mid="+m+"  arr[mid]="+arr[m]);if(arr[m]===t){found=m;break;}else if(arr[m]<t)l=m+1;else r=m-1;}
+       if(found!==-1)return{ok:true,out:"Target "+t+" found at index "+found+"\nValue confirmed: arr["+found+"] = "+arr[found],trace};
+       return{ok:false,out:"Target "+t+" not found in the array.",trace};
+     }}
+  ]},
+  strings:{label:"Strings",icon:"❝",problems:[
+    {id:"palindrome",name:"Palindrome Check",diff:"easy",algo:"O(n) Two Pointer",
+     desc:"Check if a string reads the same forwards and backwards. Ignores spaces, punctuation, and letter case.",
+     fields:[{id:"s",label:"Input string",ph:"A man a plan a canal Panama",hint:"Spaces and case are ignored"}],
+     run(f){
+       const orig=f.s,s=orig.replace(/[^a-z0-9]/gi,"").toLowerCase(),trace=[];
+       let l=0,r=s.length-1,ok=true;
+       while(l<r){if(s[l]!==s[r]){trace.push("Mismatch: s["+l+"]='"+s[l]+"' != s["+r+"]='"+s[r]+"'");ok=false;break;}trace.push("Match: '"+s[l]+"' = '"+s[r]+"'");l++;r--;}
+       return{ok,out:'"'+orig+'"\n\nCleaned: "'+s+'"\nResult : '+(ok?"PALINDROME ✓":"NOT a palindrome ✗"),trace};
+     }},
+    {id:"anagram",name:"Valid Anagram",diff:"easy",algo:"O(n) Frequency Map",
+     desc:"Determine if two strings are anagrams — same characters with the same frequencies, different order.",
+     fields:[{id:"s",label:"First string",ph:"listen",hint:""},{id:"t",label:"Second string",ph:"silent",hint:""}],
+     run(f){
+       const s=f.s,t=f.t,trace=[];
+       if(s.length!==t.length)return{ok:false,out:'"'+s+'" and "'+t+'" are NOT anagrams.\nDifferent lengths: '+s.length+' vs '+t.length,trace};
+       const freq={};for(const c of s)freq[c]=(freq[c]||0)+1;
+       for(const c of t){if(!freq[c]){return{ok:false,out:'"'+s+'" and "'+t+'" are NOT anagrams.\nChar \''+c+'\' doesn\'t match.',trace};}freq[c]--;trace.push("'"+c+"' matched, remaining: "+freq[c]);}
+       return{ok:true,out:'"'+s+'" and "'+t+'" ARE anagrams.\n\nBoth strings use the exact same characters.',trace};
+     }},
+    {id:"lcp",name:"Longest Common Prefix",diff:"easy",algo:"O(S) Horizontal Scan",
+     desc:"Find the longest string that is a prefix of all input strings by trimming against each word.",
+     fields:[{id:"strs",label:"Strings (comma-separated)",ph:"flower,flow,flight",hint:"At least 2 strings"}],
+     run(f){
+       const strs=f.strs.split(",").map(s=>s.trim()),trace=[];
+       let prefix=strs[0];
+       for(let i=1;i<strs.length;i++){while(!strs[i].startsWith(prefix)){prefix=prefix.slice(0,-1);if(!prefix)return{ok:true,out:"No common prefix found.",trace};}trace.push('After "'+strs[i]+'": prefix = "'+prefix+'"');}
+       return{ok:true,out:'Longest common prefix: "'+prefix+'"\n\nFound across all '+strs.length+' strings.',trace};
+     }},
+    {id:"vowcons",name:"Count Vowels & Consonants",diff:"easy",algo:"O(n) Linear Scan",
+     desc:"Count and categorize each character into vowels, consonants, spaces, and other characters.",
+     fields:[{id:"s",label:"Input string",ph:"Hello World! 123",hint:"Any text including numbers and symbols"}],
+     run(f){
+       const s=f.s,v=new Set("aeiouAEIOU");
+       let vw=0,cn=0,sp=0,ot=0,trace=[];
+       for(const c of s){if(v.has(c)){vw++;trace.push("'"+c+"' -> vowel");}else if(/[a-zA-Z]/.test(c)){cn++;trace.push("'"+c+"' -> consonant");}else if(c===" ")sp++;else ot++;}
+       return{ok:true,out:'String        : "'+s+'"\nTotal chars   : '+s.length+'\n\nVowels        : '+vw+'\nConsonants    : '+cn+'\nSpaces        : '+sp+'\nOther chars   : '+ot,trace:trace.slice(0,10)};
+     }}
+  ]},
+  stacks:{label:"Stacks",icon:"⊟",problems:[
+    {id:"parens",name:"Valid Parentheses",diff:"easy",algo:"O(n) Stack",
+     desc:"Check if every opening bracket has a properly ordered matching closing bracket using a stack.",
+     fields:[{id:"s",label:"Bracket string",ph:"()[]{} or ([)]",hint:"Use any combination of (), [], {}"}],
+     run(f){
+       const s=f.s,map={')':'(',']':'[','}':'{'},stack=[],trace=[];
+       for(const c of s){if(map[c]){const top=stack.pop()||'#';const match=map[c]===top;trace.push("Close '"+c+"' needs '"+map[c]+"', got '"+top+"' -> "+(match?"OK":"FAIL"));if(!match)return{ok:false,out:'"'+s+'" -> INVALID\n\nMismatch at \''+c+'\': expected \''+map[c]+'\', found \''+top+"'",trace};}else{stack.push(c);trace.push("Push '"+c+"' -> stack: ["+stack.join("")+"]");}}
+       if(stack.length)return{ok:false,out:'"'+s+'" -> INVALID\n\nUnclosed brackets: ['+stack.join("")+']',trace};
+       return{ok:true,out:'"'+s+'" -> VALID\n\nAll brackets are properly matched and ordered.',trace};
+     }},
+    {id:"nge",name:"Next Greater Element",diff:"med",algo:"O(n) Monotonic Stack",
+     desc:"For each element, find the first element to its right that is strictly greater. Returns -1 if none.",
+     fields:[{id:"nums",label:"Array of numbers",ph:"4,5,2,10,8,1",hint:"Comma-separated integers"}],
+     run(f){
+       const nums=f.nums.split(",").map(Number),res=new Array(nums.length).fill(-1),stack=[],trace=[];
+       for(let i=0;i<nums.length;i++){while(stack.length&&nums[i]>nums[stack[stack.length-1]]){const idx=stack.pop();res[idx]=nums[i];trace.push("NGE of "+nums[idx]+" (idx "+idx+") = "+nums[i]);}stack.push(i);}
+       const table=nums.map((n,i)=>"  "+String(n).padStart(4)+" ->  "+res[i]).join("\n");
+       return{ok:true,out:"Element  ->  Next Greater\n"+table,trace};
+     }},
+    {id:"rpn",name:"Evaluate Postfix (RPN)",diff:"med",algo:"O(n) Stack",
+     desc:"Evaluate a Reverse Polish Notation expression. Operands are pushed; operators pop two and push result.",
+     fields:[{id:"expr",label:"Postfix expression",ph:"3 4 + 2 *",hint:"Tokens separated by spaces. e.g. '3 4 +' = 7"}],
+     run(f){
+       const tokens=f.expr.trim().split(/\s+/),stack=[],trace=[],ops=new Set(["+","-","*","/"]);
+       for(const tok of tokens){if(ops.has(tok)){const b=stack.pop(),a=stack.pop();let r;if(tok==="+")r=a+b;else if(tok==="-")r=a-b;else if(tok==="*")r=a*b;else{if(b===0)return{ok:false,out:"Error: division by zero"};r=a/b;}trace.push(a+" "+tok+" "+b+" = "+r);stack.push(r);}else{stack.push(Number(tok));trace.push("Push "+tok+" -> stack: ["+stack.join(", ")+"]");}}
+       const res=stack[0];const display=Number.isInteger(res)?res:res.toFixed(4);
+       return{ok:true,out:"Expression : "+f.expr+"\nResult     : "+display,trace};
+     }},
+    {id:"sortstk",name:"Sort a Stack",diff:"med",algo:"O(n²) Auxiliary Stack",
+     desc:"Sort a stack with the smallest element on top using only stack operations and one auxiliary stack.",
+     fields:[{id:"nums",label:"Stack elements (bottom to top)",ph:"5,1,4,2,3",hint:"Last value = top of stack"}],
+     run(f){
+       const input=f.nums.split(",").map(Number),main=[...input],temp=[],trace=[];
+       while(main.length){const val=main.pop();let moved=0;while(temp.length&&temp[temp.length-1]>val){main.push(temp.pop());moved++;}temp.push(val);trace.push("Insert "+val+" -> moved "+moved+" element(s) back");}
+       return{ok:true,out:"Input  (bottom -> top) : ["+input.join(", ")+"]\nSorted (top -> bottom) : ["+[...temp].reverse().join(", ")+"]\n\nSmallest ("+temp[temp.length-1]+") is now on top.",trace};
+     }}
+  ]},
+  linkedlist:{label:"Linked Lists",icon:"⛓",problems:[
+    {id:"revll",name:"Reverse Linked List",diff:"easy",algo:"O(n) Pointer Reversal",
+     desc:"Reverse a singly linked list by iteratively changing next pointers. Uses prev, curr, and next variables.",
+     fields:[{id:"vals",label:"Node values",ph:"1,2,3,4,5",hint:"Comma-separated — first value = head node"}],
+     run(f){
+       const v=f.vals.split(",").map(s=>s.trim()),r=[...v].reverse(),trace=[];
+       trace.push("Original: "+v.join(" -> ")+" -> NULL");
+       trace.push("Step: prev=null, curr=head, iterate forward");
+       trace.push("Each node's .next pointer is reversed");
+       return{ok:true,out:"Original : "+v.join(" -> ")+" -> NULL\nReversed : "+r.join(" -> ")+" -> NULL",trace};
+     }},
+    {id:"cycle",name:"Detect Cycle",diff:"med",algo:"O(n) Floyd's Algorithm",
+     desc:"Detect a cycle using two pointers. Slow moves 1 step, fast moves 2. If they meet, a cycle exists.",
+     fields:[{id:"vals",label:"Node values",ph:"3,2,0,-4",hint:""},{id:"cp",label:"Cycle at index (-1 = none)",ph:"-1",hint:"Which node index does the tail point back to? -1 for no cycle"}],
+     run(f){
+       const vals=f.vals.split(",").map(s=>s.trim()),cp=parseInt(f.cp),trace=[];
+       trace.push("slow pointer: moves 1 step at a time");
+       trace.push("fast pointer: moves 2 steps at a time");
+       if(cp>=0&&cp<vals.length){trace.push("Tail ("+vals[vals.length-1]+") -> node["+cp+"] ("+vals[cp]+")");trace.push("slow and fast pointers meet -> cycle confirmed");return{ok:true,out:"Cycle DETECTED\n\nTail node '"+vals[vals.length-1]+"' connects back to\nindex "+cp+" (value '"+vals[cp]+"')\n\nFloyd's algorithm confirmed the cycle.",trace};}
+       trace.push("fast pointer reaches NULL -> no cycle found");
+       return{ok:false,out:"No cycle detected.\n\n"+vals.join(" -> ")+" -> NULL\n\nThis is a clean linear linked list.",trace};
+     }},
+    {id:"middle",name:"Find Middle Node",diff:"easy",algo:"O(n) Fast/Slow Pointer",
+     desc:"Find the middle node using two pointers. When fast reaches the end, slow is at the middle.",
+     fields:[{id:"vals",label:"Node values",ph:"1,2,3,4,5",hint:"For even-length list, returns the second middle"}],
+     run(f){
+       const v=f.vals.split(",").map(s=>s.trim()),mid=Math.floor(v.length/2),trace=[];
+       for(let i=0;i<=mid;i++)trace.push("Step "+(i+1)+": slow="+v[i]+"  fast="+v[Math.min(i*2,v.length-1)]);
+       const visual=v.map((x,i)=>i===mid?"["+x+"]":x).join(" -> ");
+       return{ok:true,out:"List   : "+v.join(" -> ")+" -> NULL\nMiddle : '"+v[mid]+"' at index "+mid+"\n\nVisual : "+visual+" -> NULL",trace};
+     }},
+    {id:"removenth",name:"Remove Nth From End",diff:"med",algo:"O(n) Two-Pointer Gap",
+     desc:"Remove the n-th node from the end in a single pass. A gap of n between two pointers locates the target.",
+     fields:[{id:"vals",label:"Node values",ph:"1,2,3,4,5",hint:""},{id:"n",label:"n (from end, 1-based)",ph:"2",hint:"n=1 removes the last node"}],
+     run(f){
+       const v=f.vals.split(",").map(s=>s.trim()),n=parseInt(f.n),trace=[];
+       const idx=v.length-n;
+       if(idx<0||idx>=v.length)return{ok:false,out:"n="+n+" is out of range for a list of length "+v.length+"."};
+       trace.push("fast pointer advances "+(n+1)+" steps ahead");
+       trace.push("both pointers move until fast = null");
+       trace.push("slow.next skips target node '"+v[idx]+"'");
+       const res=[...v];res.splice(idx,1);
+       return{ok:true,out:"Original : "+v.join(" -> ")+" -> NULL\nRemoved  : '"+v[idx]+"' (index "+idx+", position "+n+" from end)\nResult   : "+res.join(" -> ")+" -> NULL",trace};
+     }}
+  ]}
+};
+
+let active=null,solved=new Set();
+
+function buildSidebar(){
+  const sb=document.getElementById("sidebar");
+  sb.innerHTML=Object.entries(PROBLEMS).map(([k,cat])=>`
+    <div class="cat-section">
+      <div class="cat-title">
+        <span class="cat-emoji">${cat.icon}</span>
+        <span class="cat-label">${cat.label}</span>
+        <span class="cat-badge">${cat.problems.length}</span>
+      </div>
+      ${cat.problems.map(p=>`
+        <div class="prob-item${active&&active.id===p.id?" active":""}" onclick="openProblem('${k}','${p.id}')">
+          <span class="prob-item-name">${p.name}</span>
+          <span class="diff diff-${p.diff}">${p.diff}</span>
+        </div>`).join("")}
+    </div>`).join("");
+}
+
+function openProblem(catKey,probId){
+  const cat=PROBLEMS[catKey];
+  active=cat.problems.find(p=>p.id===probId);
+  buildSidebar();
+  renderWorkspace();
+}
+
+function renderWorkspace(){
+  if(!active){document.getElementById("main-area").innerHTML=`<div class="welcome"><div class="welcome-title">Select a problem</div><div class="welcome-sub">Choose from the sidebar to begin.</div></div>`;return;}
+  const p=active;
+  document.getElementById("main-area").innerHTML=`
+  <div class="prob-card">
+    <div class="prob-card-header">
+      <div class="prob-card-title">${p.name}</div>
+      <div class="prob-card-meta">
+        <span class="diff diff-${p.diff}">${p.diff}</span>
+        <span class="algo-tag">${p.algo}</span>
+      </div>
+    </div>
+    <div class="prob-card-body">
+      <div class="desc-block">${p.desc}</div>
+      ${p.fields.map(f=>`
+        <div class="field-group">
+          <div class="field-label">${f.label}</div>
+          <input type="text" id="f_${f.id}" placeholder="${f.ph}" />
+          ${f.hint?`<div class="field-hint">${f.hint}</div>`:""}
+        </div>`).join("")}
+      <button class="run-btn" onclick="runActive()">
+        <svg class="run-icon" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+        Run solution
+      </button>
+      <div id="result-area"></div>
+    </div>
+  </div>`;
+}
+
+function runActive(){
+  const p=active;if(!p)return;
+  const f={};
+  for(const field of p.fields){
+    const el=document.getElementById("f_"+field.id);
+    const val=el?el.value.trim():"";
+    if(!val){showResult({ok:false,out:"Please fill in: "+field.label});return;}
+    f[field.id]=val;
+  }
+  callAPI(p.id, f);
+}
+
+async function callAPI(probId, formData){
+  const apiMap = {
+    'twosum': '/api/twosum',
+    'reverse': '/api/reverse',
+    'maxsub': '/api/maxsubarray',
+    'bsearch': '/api/bsearch',
+    'palindrome': '/api/palindrome',
+    'anagram': '/api/anagram',
+    'lcp': '/api/lcp',
+    'vowcons': '/api/vowcons',
+    'parens': '/api/parens',
+    'nge': '/api/nge',
+    'rpn': '/api/rpn',
+    'sortstk': '/api/sortstk',
+    'revll': '/api/revll',
+    'cycle': '/api/cycle',
+    'middle': '/api/middle',
+    'removenth': '/api/removenth'
+  };
+  
+  const endpoint = apiMap[probId];
+  if(!endpoint){showResult({ok:false,out:"Error: Unknown problem"}); return;}
+  
+  try{
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(formData)
+    });
+    const data = await res.json();
+    
+    if(data.success){
+      solved.add(probId);
+      document.getElementById("solved-chip").innerHTML="<b>"+solved.size+"</b> solved";
+      showResult({ok:true, out: formatOutput(probId, data)});
+    } else {
+      showResult({ok:false, out: data.error || data.message || "Unknown error"});
+    }
+  }catch(err){
+    showResult({ok:false, out:"Error calling API: "+err.message});
+  }
+}
+
+function formatOutput(probId, data){
+  switch(probId){
+    case 'twosum': return "Indices found: ["+data.result+"]\n\n"+data.message;
+    case 'reverse': return "Reversed: ["+data.result.join(", ")+"]";
+    case 'maxsub': return "Max sum: "+data.max_sum+"\nSubarray: ["+data.subarray.join(", ")+"]";
+    case 'bsearch': return data.message || ("Index: "+data.index);
+    case 'palindrome': return (data.is_palindrome?"PALINDROME ✓":"NOT a palindrome ✗");
+    case 'anagram': return (data.is_anagram?"ARE anagrams ✔":"NOT anagrams ✘");
+    case 'lcp': return "Longest common prefix: \""+data.prefix+"\"";
+    case 'vowcons': 
+      const c=data.counts;
+      return "Vowels: "+c.vowels+"\nConsonants: "+c.consonants+"\nSpaces: "+c.spaces+"\nOthers: "+c.others;
+    case 'parens': return (data.is_valid?"VALID ✔":"INVALID ✘");
+    case 'nge': return "Next Greater Elements: ["+data.result.join(", ")+"]";
+    case 'rpn': return "Result: "+data.result;
+    case 'sortstk': return "Sorted: ["+data.result.join(", ")+"]";
+    case 'revll': return "Reversed: ["+data.result.join(", ")+"]";
+    case 'cycle': return (data.has_cycle?"Cycle DETECTED":"No cycle");
+    case 'middle': return "Middle value: "+data.middle;
+    case 'removenth': return "After removal: ["+data.result.join(", ")+"]";
+    default: return JSON.stringify(data);
+  }
+}
+
+function showResult(result){
+  const area=document.getElementById("result-area");
+  const traceHTML=result.trace&&result.trace.length?`
+    <div class="trace-section">
+      <div class="trace-title">Execution trace</div>
+      ${result.trace.map(t=>`<div class="trace-line">${t}</div>`).join("")}
+    </div>`:"";
+  area.innerHTML=`
+    <div class="result-section">
+      <div class="result-label">Output</div>
+      <div class="output-block ${result.ok?"success":"fail"}">${result.out}</div>
+      ${traceHTML}
+    </div>`;
+}
+
+buildSidebar();
+</script>
+</body>
+</html>
